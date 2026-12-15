@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whirl — Full-Stack Portfolio & Architecture Deck</title>
+<style>
+  :root{
+    --bg:#f6f5ee;--card:#fffce5;--ink:#1c1b17;--mut:#6b6859;--line:#d5d3c6;
+    --acc:#14a460;--acc2:#194b2e;--cop:#d87542;--dark:#0d0b09;
+    --f:'Outfit','Avenir Next','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#141310;color:var(--ink);font-family:var(--f);overflow:hidden}
+  .deck{height:100vh;width:100vw;display:grid;grid-template-rows:1fr auto}
+  .stage{position:relative;display:grid;place-items:center;padding:18px;overflow:hidden}
+  .slide{
+    display:none;width:min(1200px,96vw);aspect-ratio:16/9;max-height:calc(100vh - 88px);
+    background:var(--bg);border:1px solid #ffffff1a;border-radius:22px;
+    box-shadow:0 30px 90px rgba(0,0,0,.55);padding:clamp(24px,3.6vw,48px);
+    position:relative;overflow:hidden;flex-direction:column;justify-content:space-between
+  }
+  .slide.act{display:flex;animation:sIn .32s cubic-bezier(.22,1,.36,1)}
+  @keyframes sIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+  .slide.dark{background:radial-gradient(circle at 72% 28%,#2b180e,#0a0807 68%);color:#f6efe6;border-color:#ffffff22}
+  .slide.dark .mut{color:#b9a495}
+  .slide.dark .card{background:#181411;border-color:#ffffff1e;color:#f6efe6}
+  .top-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{font-size:22px;font-weight:700;letter-spacing:-.05em}.brand i{color:var(--acc);font-style:normal}
+  .slide.dark .brand i{color:#e88552}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+  .slide.dark .tag{border-color:#ffffff28;color:#e89b6e}
+  h1{font-size:clamp(34px,4.8vw,64px);line-height:1.04;letter-spacing:-.04em;margin:0;font-weight:600}
+  h2{font-size:clamp(24px,3vw,38px);line-height:1.1;letter-spacing:-.035em;margin:8px 0 4px;font-weight:600}
+  .mut{color:var(--mut);font-size:clamp(13px,1.25vw,16px);line-height:1.5}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .card h3{margin:0 0 6px;font-size:16px;letter-spacing:-.02em}
+  .card p,.card li{margin:0;font-size:13.5px;line-height:1.45;color:var(--mut)}
+  .slide.dark .card p,.slide.dark .card li{color:#c4b2a4}
+  .card ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+  .kpi-num{font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--acc);letter-spacing:-.04em;display:block;margin-bottom:2px}
+  .slide.dark .kpi-num{color:#f09c6e}
+  .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .pill{padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);color:var(--acc2);font-size:12.5px;font-weight:600}
+  .slide.dark .pill{background:#ffffff12;border-color:#e8855255;color:#f5b085}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);padding-top:10px;border-top:1px dashed var(--line)}
+  .slide.dark .foot-row{border-color:#ffffff20;color:#9f8c7d}
+  .controls{display:flex;justify-content:center;align-items:center;gap:14px;padding:12px 20px;background:#0c0b09;border-top:1px solid #ffffff1a;color:#e9e6dc}
+  .controls button{padding:8px 16px;border-radius:999px;border:1px solid #ffffff2a;background:#1c1b17;color:#fff;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer}
+  .controls button:hover{border-color:var(--acc)}
+  .controls button.prim{background:var(--acc);border-color:var(--acc)}
+  .dots{display:flex;gap:6px;align-items:center}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff33;cursor:pointer;transition:transform .15s,background .15s}
+  .dots i.on{background:var(--acc);transform:scale(1.35)}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch;margin-top:14px}
+  .flow .card{position:relative}
+  .flow .card b{color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px}
+  @media print{
+    body{background:#fff;overflow:visible}
+    .controls{display:none}
+    .deck{display:block;height:auto}
+    .stage{display:block;padding:0}
+    .slide{display:flex!important;width:100%;height:100vh;max-height:none;border-radius:0;box-shadow:none;page-break-after:always;border:0}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="stage">
+
+    <!-- Slide 1: Cover -->
+    <section class="slide dark act">
+      <div class="top-row"><span class="brand">whirl<i>.</i></span><span class="tag">Portfolio Case Study · Full-Stack E-Commerce</span></div>
+      <div style="max-width:780px">
+        <h1>Hold still.<br>Or don’t.</h1>
+        <p class="mut" style="font-size:clamp(16px,1.7vw,22px);margin:16px 0 0">An interactive precision fidget-spinner storefront built with a real-time physics stage, Web Audio synthesis, MongoDB Atlas persistence, Gmail SMTP invoicing, hosted payments, and a full-access Admin Command Center.</p>
+        <div class="pill-row" style="margin-top:22px">
+          <span class="pill">Zero-Framework Frontend</span>
+          <span class="pill">Node.js REST API</span>
+          <span class="pill">MongoDB Atlas</span>
+          <span class="pill">Nodemailer SMTP</span>
+          <span class="pill">Vercel Serverless</span>
+        </div>
+      </div>
+      <div class="foot-row"><span>Whirl Precision Kinetic Studio</span><span>Slide 1 / 10 · Use ← → arrow keys or Print → Save as PDF</span></div>
+    </section>
+
+    <!-- Slide 2: Storefront & Catalog -->
+    <section class="slide">
+      <div class="top-row"><span class="brand">whirl<i>.</i></span><span class="tag">01 · Storefront &amp; Catalog</span></div>
+      <div>
+        <h2>Curated 30-Model Collection</h2>
+        <p class="mut">Every spinner is priced under ₹1,000 INR, photographed in studio lighting, and paired with interactive SVG geometry across 10 metallic finishes.</p>
+        <div class="grid4">
+          <div class="card"><span class="kpi-num">30</span><h3>Spinners</h3><p>11 distinct rotor shapes including keychains.</p></div>
+          <div class="card"><span class="kpi-num">10</span><h3>Finishes</h3><p>Graphite, Solar gold, Brass, Oil slick, Rose gold &amp; more.</p></div>
+          <div class="card"><span class="kpi-num">6</span><h3>Live Themes</h3><p>Plaster, Soot, Neon, Aurora, Terminal, Blueprint.</p></div>
+          <div class="card"><span class="kpi-num">4</span><h3>Currencies</h3><p>Real-time INR (₹), USD ($), EUR (€), GBP (£).</p></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><h3>Smart Discovery</h3><p>Instant Cmd+K / <code>/</code> quick search, multi-facet filtering (material, bearing, price, stock), Quick View modal, and Wishlist syncing.</p></div>
+          <div class="card"><h3>Verified Reviews</h3><p>Star ratings aggregated in MongoDB with automatic <b>✓ Verified buyer</b> badges for confirmed purchasers.</p></div>
+        </div>
+      </div>
+      <div class="foot-row"><span>Storefront Core</span><span>Slide 2 / 10</span></div>
+    </section>
+
+    <!-- Slide 3: Interactive Physics & Audio -->
+    <section class="slide">
+      <div class="top-row"><span class="brand">whirl<i>.</i></span><span class="tag">02 · Advanced Physics &amp; Audio</span></div>
+      <div>
+        <h2>Try Every Spinner Before You Buy</h2>
+        <p class="mut">Custom 60fps rotational physics engine modeled from each spinner’s bearing friction, mass, and lubrication.</p>
+        <div class="grid3">
+          <div class="card"><h3>Live Hero Stage</h3><ul><li>Drag, flick, or Space/Arrow spin</li><li>Live RPM &amp; spin-time telemetry</li><li><b>Oil: Dry / Oiled</b> friction toggle</li><li><b>600 RPM</b> unlocks 10% off token</li></ul></div>
+          <div class="card"><h3>Web Audio Synthesis</h3><ul><li>Procedural bearing hum &amp; clicks</li><li>Zero external MP3 assets</li><li>Pitch &amp; gain tied to live RPM</li><li>Tactile snap on flick impulse</li></ul></div>
+          <div class="card"><h3>Engineering Tools</h3><ul><li><b>Compare Spin-Off</b> head-to-head race</li><li><b>Lab Decay Simulator</b> curves</li><li><b>True-Scale Blueprint</b> size guide</li><li><b>Detail Mini-Stage</b> + light tilt</li></ul></div>
+        </div>
+      </div>
+      <div class="foot-row"><span>Interactive Lab &amp; Physics</span><span>Slide 3 / 10</span></div>
+    </section>
+
+    <!-- Slide 4: 3D Visuals & Kinetic Loader -->
+    <section class="slide dark">
+      <div class="top-row"><span class="brand">whirl<i>.</i></span><span class="tag">03 · 3D &amp; Visual Craft</span></div>
+      <div>
+        <h2>3D Kinetic Architecture &amp; Exploded Views</h2>
+        <p class="mut">Hardware-accelerated visual experiences built purely with SVG geometry and GPU-composited CSS animations.</p>
+        <div class="grid2">
+          <div class="card"><h3>3D Flagship Assembly Loader</h3><p>On initial boot, staggered copper and smoked-glass blocks converge via 60fps <code>translate3d</code> transforms and trace warm copper wireframe lines into a flagship pavilion before revealing the shop.</p></div>
+          <div class="card"><h3>Interactive 3D Exploded Anatomy</h3><p>Available on both Shop and Lab pages: expand/collapse bearing races, balls, retainer cage, washers, and machined caps with live spec inspection and animated inset rotor.</p></div>
+          <div class="card"><h3>Live Engraving Cap Preview</h3><p>Customers typing custom initials in Bag or Checkout see a real-time SVG cap preview showing engraved lettering on the center button.</p></div>
+          <div class="card"><h3>PWA &amp; Offline Caching</h3><p>Manifest, app icons, and versioned Service Worker (<code>sw.js</code>) for instant repeat loads and clean SPA route support.</p></div>
+        </div>
+      </div>
+      <div class="foot-row"><span>Visual &amp; Motion Engineering</span><span>Slide 4 / 10</span></div>
+    </section>
+
+    <!-- Slide 5: Cart, Checkout & Payment Page -->
+    <section class="slide">
+      <div class="top-row"><span class="brand">whirl<i>.</i></span><span class="tag">04 · Checkout &amp; Payments</span></div>
+      <div>
+        <h2>Seamless Conversion &amp; Payment Flow</h2>
+        <div class="grid2">
+          <div class="card"><h3>Smart Cart &amp; Bundles</h3><ul><li>Slide-over Bag drawer with live quote API</li><li><b>Build-a-Trio</b> automatic 15% bundle discount</li><li>Stackable <b>600 RPM</b> spin reward + promo codes (<code>WELCOME10</code>, <code>WHIRL15</code>, <code>FREESHIP</code>)</li><li>Gift wrap tiers &amp; custom cap engraving</li></ul></div>
+          <div class="card"><h3>Hosted Payment Page</h3><ul><li>Choose <b>Pay Online</b> or <b>Cash on Delivery</b></li><li>Branded sandbox gateway with <b>UPI/QR</b>, <b>Card</b>, &amp; <b>Net Banking</b> tabs</li><li>Stripe Checkout &amp; Razorpay Links + signed webhook handlers ready</li><li>Cancel recovery with <b>Retry payment</b></li></ul></div>
+        </div>
+      </div>
+      <div class="foot-row"><span>E-Commerce Conversion Engine</span><span>Slide 5 / 10</span></div>
+    </section>
+
+    <!-- Slide 6: Post-Purchase, Delivery & PDF -->
+    <section class="slide">
+      <div class="top-row"><span class="brand">whirl<i>.</i></span><span class="tag">05 · Post-Purchase &amp; Invoicing</span></div>
+      <div>
+        <h2>Live Tracking, PDF Invoices &amp; Self-Service</h2>
+        <div class="grid3">
+          <div class="card"><h3>Admin-Controlled Tracker</h3><p>Animated 4-stage progress bar (<i>Received → Packing → On the way → Delivered</i>) that polls MongoDB every 8s and updates automatically when the Admin ships an order.</p></div>
+          <div class="card"><h3>Zero-CDN A4 PDF Invoices</h3><p>Pure client-side 2× Retina canvas-to-<code>%PDF-1.4</code> generator with embedded spinner SVG renders, complete tax/discount breakdown, and live preview modal.</p></div>
+          <div class="card"><h3>Track, Reorder &amp; Cancel</h3><p>Signed-in buyers see their full order list on <code>#track</code> and <code>#profile</code>, refill their bag in 1 click (<b>Buy again</b>), or cancel unshipped orders with automatic stock restoration.</p></div>
+        </div>
+      </div>
+      <div class="foot-row"><span>Customer Experience</span><span>Slide 6 / 10</span></div>
+    </section>
+
+    <!-- Slide 7: Gmail SMTP & MongoDB Email Lock -->
+    <section class="slide">
+      <div class="top-row"><span class="brand">whirl<i>.</i></span><span class="tag">06 · Automated Email Pipeline</span></div>
+      <div>
+        <h2>Gmail SMTP Invoicing &amp; Idempotency</h2>
+        <p class="mut">Every checkout automatically emails a complete itemized invoice and warm thank-you note to the customer’s inbox.</p>
+        <div class="flow">
+          <div class="card"><b>1. Auth Lookup</b><h3>Registered Email</h3><p>Logged-in orders automatically pull the verified email from MongoDB <code>users</code>.</p></div>
+          <div class="card"><b>2. Atomic Claim</b><h3>No Duplicates</h3><p><code>findOneAndUpdate</code> locks <code>emailDelivery.sent: {$ne: true}</code> so webhooks/retries never send twice.</p></div>
+          <div class="card"><b>3. Rich Invoice</b><h3>Full Breakdown</h3><p>HTML + text email with Order ID, items, unit prices, discounts, tax, total, and shipping details.</p></div>
+          <div class="card"><b>4. Live Audit</b><h3>Persisted Status</h3><p>Stores <code>sent</code>, <code>provider</code>, <code>sentAt</code>, and <code>attempts</code> in MongoDB Atlas.</p></div>
+        </div>
+      </div>
+      <div class="foot-row"><span>Nodemailer + Gmail SMTP / Resend</span><span>Slide 7 / 10</span></div>
+    </section>
+
+    <!-- Slide 8: Admin Command Center -->
+    <section class="slide dark">
+      <div class="top-row"><span class="brand">whirl<i>.</i></span><span class="tag">07 · Admin Command Center</span></div>
+      <div>
+        <h2>Full-Access Store Operations (<code>#admin</code>)</h2>
+        <div class="grid3">
+          <div class="card"><h3>Executive Overview</h3><ul><li>5 live KPI cards (Revenue, AOV, Stock, Rating)</li><li>7-day SVG revenue area chart</li><li>Fulfillment status donut ring</li><li>Auto-refresh (30s) live mode</li></ul></div>
+          <div class="card"><h3>Orders &amp; New Drop Studio</h3><ul><li>Bulk order status updates &amp; CSV export</li><li>Live tracking code + customer email notify</li><li><b>New Drop Studio</b> with rotating SVG preview</li><li>Per-finish variant stock matrix editor</li></ul></div>
+          <div class="card"><h3>Customers, Reviews &amp; Inbox</h3><ul><li>Customer spend stats &amp; <code>admin</code> role toggle</li><li>Review moderation &amp; deletion</li><li>Resolve/reopen support tickets</li><li>Restock alerts &amp; newsletter export</li></ul></div>
+        </div>
+      </div>
+      <div class="foot-row"><span>Protected by ADMIN_SECRET &amp; Role-Based HMAC Tokens</span><span>Slide 8 / 10</span></div>
+    </section>
+
+    <!-- Slide 9: Security, Auth & Testing -->
+    <section class="slide">
+      <div class="top-row"><span class="brand">whirl<i>.</i></span><span class="tag">08 · Security &amp; Reliability</span></div>
+      <div>
+        <h2>Production Hardening &amp; Automated Testing</h2>
+        <div class="grid2">
+          <div class="card"><h3>Authentication &amp; Data Protection</h3><ul><li><code>scrypt</code> per-user salted password hashing</li><li>HMAC-SHA256 signed tokens + <code>HttpOnly</code> cookies</li><li>6-digit Email OTP login &amp; password reset + <i>Sign out all devices</i></li><li>Strict CSP, CORS allowlist, per-route rate limiting, and atomic MongoDB stock checks</li></ul></div>
+          <div class="card"><h3>Automated Test Suites</h3><ul><li><code>tests/api.test.js</code>: pricing math, spin tokens, HTTP API, order cancel, verified reviews, &amp; live TCP Nodemailer SMTP handshake</li><li><code>tests/atlas.test.js</code>: full CRUD against live MongoDB Atlas, webhook signatures, email deduplication, &amp; Admin API</li></ul></div>
+        </div>
+      </div>
+      <div class="foot-row"><span>Zero-Dependency Core + Verified Test Coverage</span><span>Slide 9 / 10</span></div>
+    </section>
+
+    <!-- Slide 10: Architecture Summary -->
+    <section class="slide dark">
+      <div class="top-row"><span class="brand">whirl<i>.</i></span><span class="tag">09 · Architecture &amp; Deployment</span></div>
+      <div>
+        <h2>End-to-End System Architecture</h2>
+        <div class="flow">
+          <div class="card"><b>Frontend SPA</b><h3>Browser + PWA</h3><p>HTML5, CSS Grid/Themes, Vanilla JS, SVG Physics, Web Audio, Canvas PDF Engine, Service Worker.</p></div>
+          <div class="card"><b>API Layer</b><h3>Node.js / Vercel</h3><p><code>server/server.js</code> + <code>api/index.js</code> serverless wrapper with strict validation &amp; rate limits.</p></div>
+          <div class="card"><b>Database</b><h3>MongoDB Atlas</h3><p>8 indexed collections: products, users, orders, reviews, otpCodes, subscribers, restockAlerts, tickets.</p></div>
+          <div class="card"><b>Integrations</b><h3>SMTP &amp; Gateways</h3><p>Gmail SMTP via Nodemailer, Stripe Checkout, Razorpay Payment Links, &amp; Admin Command Center.</p></div>
+        </div>
+        <p class="mut" style="margin-top:20px;text-align:center">Built for portfolio showcase · Ready for GitHub &amp; Vercel production deployment.</p>
+      </div>
+      <div class="foot-row"><span>Thank you! · whirl.</span><span>Slide 10 / 10</span></div>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <button type="button" id="prevBtn">← Previous</button>
+    <div class="dots" id="dots"></div>
+    <span id="cnt" style="font-size:13px;min-width:60px;text-align:center">1 / 10</span>
+    <button type="button" id="nextBtn" class="prim">Next →</button>
+    <button type="button" id="pdfBtn">Save as PDF</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var dotsEl = document.getElementById('dots');
+  var cntEl = document.getElementById('cnt');
+  var idx = 0;
+
+  slides.forEach(function(_, i){
+    var d = document.createElement('i');
+    d.onclick = function(){ show(i); };
+    dotsEl.appendChild(d);
+  });
+  var dots = [].slice.call(dotsEl.children);
+
+  function show(n){
+    idx = (n + slides.length) % slides.length;
+    slides.forEach(function(s, i){ s.classList.toggle('act', i === idx); });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+    cntEl.textContent = (idx + 1) + ' / ' + slides.length;
+  }
+
+  document.getElementById('prevBtn').onclick = function(){ show(idx - 1); };
+  document.getElementById('nextBtn').onclick = function(){ show(idx + 1); };
+  document.getElementById('pdfBtn').onclick = function(){ window.print(); };
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
+    else if(e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

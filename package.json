@@ -1,0 +1,22 @@
+{
+  "name": "whirl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Precision fidget spinner e-commerce storefront with an interactive physics stage, 3D exploded anatomy, Web Audio synthesis, Node.js REST API, and MongoDB Atlas persistence.",
+  "license": "MIT",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "dev:memory": "node server/dev-server.js",
+    "test": "node --test tests/api.test.js",
+    "test:atlas": "node --test tests/atlas.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.0",
+    "nodemailer": "^10.6.6"
+  }
+}
