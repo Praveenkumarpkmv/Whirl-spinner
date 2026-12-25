@@ -1,4 +1,4 @@
-const CACHE = 'whirl-v21';
+const CACHE = 'whirl-v22';
 const ASSETS = [
   '/',
   '/index.html',
